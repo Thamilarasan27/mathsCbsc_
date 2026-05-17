@@ -1,0 +1,273 @@
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <h2 class="logo">Pi_Minds</h2>
+
+    <ul class="menu">
+      <li>Dashboard</li>
+      <li>Students</li>
+      <li>Reports</li>
+      <li>Upload PDFs</li>
+    </ul>
+
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Navbar -->
+    <header class="navbar">
+      <h1>Student Dashboard</h1>
+    </header>
+
+    <!-- Cards -->
+    <section class="cards">
+
+      <div class="card">
+
+        <h3>Total Students</h3>
+
+        <p>
+          {{ students.length }}
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- ADD STUDENT -->
+
+    <section class="form-section">
+
+      <h2>Add Student</h2>
+
+      <div class="form-grid">
+
+        <input type="text" placeholder="Student Name" [(ngModel)]="student.full_name">
+
+        <input type="text" placeholder="Roll Number" [(ngModel)]="student.roll_number">
+
+        <input type="text" placeholder="Section" [(ngModel)]="student.section">
+
+        <input type="number" placeholder="Attendance" [(ngModel)]="student.attendance">
+
+      </div>
+
+      <button type="button" class="add-btn" (click)="addStudent()">
+
+        Add Student
+
+      </button>
+
+    </section>
+
+    <!-- UPLOAD PDF -->
+
+    <section class="form-section">
+
+      <h2>Upload Question Paper</h2>
+
+      <div class="form-grid">
+
+        <input type="text" placeholder="Subject Name" [(ngModel)]="subjectName">
+
+        <input type="text" placeholder="Chapter Name" [(ngModel)]="chapterName">
+
+        <input type="text" placeholder="PDF URL" [(ngModel)]="pdfUrl">
+
+      </div>
+
+      <button type="button" class="add-btn" (click)="uploadPDF()">
+
+        Upload PDF
+
+      </button>
+
+    </section>
+
+    <!-- SEARCH -->
+
+    <input type="text" placeholder="Search Subject or Chapter" [(ngModel)]="searchText" class="search-box">
+
+    <!-- PDF TABLE -->
+
+    <section class="student-table">
+
+      <h2>Uploaded Question Papers</h2>
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>Subject</th>
+            <th>Chapter</th>
+            <th>Download</th>
+            <th>Delete</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let pdf of filteredPDFs()">
+
+            <td>
+              {{ pdf.subject_name }}
+            </td>
+
+            <td>
+              {{ pdf.chapter_name }}
+            </td>
+
+            <td>
+
+              <a [href]="pdf.file_url" [download]="pdf.file_name" class="download-btn">
+
+                Download PDF
+
+              </a>
+
+            </td>
+
+            <td>
+
+              <button class="delete-btn" (click)="deletePDF(pdf.id)">
+
+                Delete
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </section>
+    <!-- MATHS PROGRESS -->
+
+    <section class="form-section">
+
+      <h2>Maths Progress Tracker</h2>
+
+      <div class="form-grid">
+
+        <input type="text" placeholder="Student Name" [(ngModel)]="mathsStudentName">
+
+        <input type="text" placeholder="Chapter Name" [(ngModel)]="mathsChapterName">
+
+        <input type="number" placeholder="Marks" [(ngModel)]="mathsMarks">
+
+      </div>
+
+      <button type="button" class="add-btn" (click)="saveMathsProgress()">
+
+        Save Progress
+
+      </button>
+
+    </section>
+
+    <!-- MATHS TABLE -->
+
+    <section class="student-table">
+
+      <h2>Maths Progress Records</h2>
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>Student Name</th>
+            <th>Chapter</th>
+            <th>Marks</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let maths of mathsProgress">
+
+            <td>
+              {{ maths.student_name }}
+            </td>
+
+            <td>
+              {{ maths.chapter_name }}
+            </td>
+
+            <td>
+              {{ maths.marks }}
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </section>
+
+    <!-- STUDENTS TABLE -->
+
+    <section class="student-table">
+
+      <h2>Students List</h2>
+
+      <table>
+
+        <thead>
+
+          <tr>
+
+            <th>Name</th>
+            <th>Roll Number</th>
+            <th>Section</th>
+            <th>Attendance</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let student of students">
+
+            <td>
+              {{ student.full_name }}
+            </td>
+
+            <td>
+              {{ student.roll_number }}
+            </td>
+
+            <td>
+              {{ student.section }}
+            </td>
+
+            <td>
+              {{ student.attendance }}%
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </section>
+
+  </main>
+
+</div>
